@@ -1,55 +1,85 @@
-import { story } from "@/lib/constants";
+import { HeroCurrents } from "@/components/hero-currents";
+import { hero, type ExhibitLine } from "@/lib/constants";
+import { BookCall, CodeFragment } from "@/components/kit";
 
+// What the hero's window shows: one response from the platform, its usage
+// record marked. Illustrative values, generic names.
+const request: readonly ExhibitLine[] = [
+  ["POST /v1/agents/ticket-summary/runs", "hl"],
+  [""],
+  ["{"],
+  ['  "input": {'],
+  ['    "ticket_id": 4821'],
+  ["  },"],
+  ['  "mode": "sync",'],
+  ['  "attribution": {'],
+  ['    "customer": "cus_4821",'],
+  ['    "feature": "inbox-summary",'],
+  ['    "team": "support"'],
+  ["  }"],
+  ["}"],
+  [""],
+  ["# the same request for every agent", "note"],
+  ["# only input and output differ", "note"],
+];
+
+const response: readonly ExhibitLine[] = [
+  ["{"],
+  ['  "run_id": "run_9f2c",'],
+  ['  "status": "completed",'],
+  ['  "output": { … },'],
+  ['  "usage": {', "hl"],
+  ['    "input_tokens": 1840,', "hl"],
+  ['    "output_tokens": 212,', "hl"],
+  ['    "cost_usd": 0.0061,', "hl"],
+  ['    "model": "claude-sonnet-5-5",', "hl"],
+  ['    "agent_version": "v2",', "hl"],
+  ['    "latency_ms": 930', "hl"],
+  ["  },", "hl"],
+  ['  "attribution": {'],
+  ['    "customer": "cus_4821",'],
+  ['    "feature": "inbox-summary",'],
+  ['    "team": "support"'],
+  ["  }"],
+  ["}"],
+];
+
+// The dealt `centred` hero: the headline and two buttons on the page axis,
+// then one window rising out of a lit frame that fades into the ground.
 export function Hero() {
   return (
     <section
-      id="hero"
-      className="relative min-h-screen grid place-items-center text-center overflow-hidden pt-16"
-      style={{
-        background:
-          "linear-gradient(180deg, #0a3448 0%, #06283a 60%, #041c2c 100%)",
-      }}
+      className="hero hero--centred"
+      data-enter=""
+      aria-labelledby="hero-h"
     >
-      <div className="px-5 md:px-8 pb-24">
-        <div
-          className="w-3.5 h-3.5 rounded-full bg-white mx-auto mb-10 story-bob"
-          style={{
-            boxShadow:
-              "0 0 0 6px rgba(255,255,255,0.12), 0 0 40px 10px rgba(6,182,212,0.6)",
-          }}
-          aria-hidden="true"
-        />
-        <h1 className="text-[clamp(48px,8vw,120px)] font-semibold tracking-[-0.03em] leading-[0.95] text-white">
-          {story.hero.headline}
-        </h1>
-        <p className="text-[clamp(20px,3.4vw,50px)] font-medium text-white/70 leading-snug mt-7 max-w-[26ch] mx-auto">
-          {story.hero.sub}
-        </p>
+      <div className="wrap">
+        <div className="hero-text">
+          <div className="hero__c">
+            <h1 id="hero-h">{hero.headline}</h1>
+            <p className="hero__lead">{hero.lead}</p>
+            <div className="btn-row">
+              <BookCall position="hero" />
+              <a className="btn btn--secondary" href={hero.secondary.href}>
+                {hero.secondary.label}
+              </a>
+            </div>
+          </div>
+          <div
+            className="hero__window"
+            role="img"
+            aria-label={hero.windowAlt}
+          >
+            <HeroCurrents />
+            <div className="ly-piece" aria-hidden="true">
+              <div className="ui hero-win" data-ui-pause-host="">
+                <CodeFragment file="request.json" lang="POST" chip="sync" lines={request} />
+                <CodeFragment file="response.json" lang="200" chip="930 ms" lines={response} />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div className="absolute bottom-9 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 text-[13px] text-white/60">
-        <span>{story.hero.hint}</span>
-        <span
-          className="block w-px h-9 story-hint"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.6), transparent)",
-          }}
-          aria-hidden="true"
-        />
-      </div>
-
-      <svg
-        className="absolute bottom-[-2px] inset-x-0 w-full h-[120px]"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,120 L0,120 Z"
-          fill="#041c2c"
-        />
-      </svg>
     </section>
   );
 }
