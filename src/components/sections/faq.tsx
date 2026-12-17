@@ -1,28 +1,32 @@
-import { faq } from "@/lib/constants";
+import { faq, CONTACT_EMAIL } from "@/lib/constants";
 
+// Every answer open (no accordion). The questions sit in two columns; the
+// first cell holds the line and the link, so each row shares one height.
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-16 py-20 md:py-[104px]">
-      <div className="max-w-[1120px] mx-auto px-5 md:px-8">
-        <h2 className="text-[clamp(34px,3.6vw,48px)] font-semibold tracking-[-0.03em] leading-none text-[#0f172a]">
-          {faq.heading}
-        </h2>
-
-        <dl className="mt-14 border-t border-[rgba(8,145,178,0.22)]">
-          {faq.items.map((item) => (
-            <div
-              key={item.q}
-              className="py-6 border-b border-[rgba(8,145,178,0.22)]"
+    <section className="section" id="faq" aria-labelledby="faq-h" style={{ "--hm": 2 } as React.CSSProperties}>
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="faq-h">{faq.heading}</h2>
+        </div>
+        <div className="faq grid">
+          <div className="faq__item faq__lead span-6">
+            <p className="t-lead">{faq.lead}</p>
+            <a
+              className="link"
+              href={`mailto:${CONTACT_EMAIL}`}
+              data-analytics-event="email_click"
             >
-              <dt className="text-xl font-semibold tracking-[-0.01em] text-[#0f172a]">
-                {item.q}
-              </dt>
-              <dd className="mt-2 text-[17px] text-[#4b5a6b] leading-relaxed max-w-[60ch]">
-                {item.a}
-              </dd>
+              Email {CONTACT_EMAIL}
+            </a>
+          </div>
+          {faq.items.map((item) => (
+            <div className="faq__item span-6" key={item.q}>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );

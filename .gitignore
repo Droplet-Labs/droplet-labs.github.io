@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Brainstorm sessions
 .superpowers/
+
+# taste-skill working files (gate state, checker Chrome profile, screenshots)
+/.taste-skill/
+/shots/

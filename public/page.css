@@ -1,0 +1,142 @@
+/* Page CSS. The system lives in the taste-skill kit (public/assets). This file
+   is linked after the kit's stylesheets in layout.tsx, because the kit's own
+   :root defaults would otherwise win. It holds the palette, and only what sits
+   inside a visual and the kit lacks, plus one --p-h per card group. */
+
+/* Three colours. Aqua is the theme: the buttons, links and lit grounds. Deep
+   ocean navy is the ink and the dark bands. A warm amber is the third: it marks
+   what is live inside the UI windows, the one warm note against the water. The block follows `start.mjs brand`;
+   --p-muted is darkened so running text reaches 7:1, and on the light ground
+   the aqua is deepened so buttons, thin marks and the focus ring reach 3:1;
+   the dark bands carry it at full brightness. */
+:root {
+  --p-bg: #f3fafb; --p-surface: #e0f1f4; --p-ink: #0e1b2b; --p-muted: #44535e;
+  --p-accent: #0891b2; --p-accent-ink: #041c2c; --p-action: #0e7c9a; --p-action-ink: #ffffff;
+  --p-inv-bg: #041c2c; --p-inv-surface: #0a2a3c; --p-inv-ink: #f2fbfb; --p-inv-muted: #b3c1c8;
+  --p-inv-accent: #22d3ee; --p-inv-accent-ink: #041c2c; --p-inv-action: #0e7c9a; --p-inv-action-ink: #ffffff;
+  --third: #c2620a; --third-lit: #ffb454;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+
+/* the hero frame's ground: aqua water, with the streams drawn over it by
+   hero-currents.tsx (the gradient alone is what shows before the script runs) */
+.hero__window { background: linear-gradient(175deg, #d3eef3 0%, #b4e0e9 55%, #8fcfdd 100%); }
+.hero__currents { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.hero__window > .loop-pause { z-index: 2; }
+
+/* one panel height per card group */
+#problem .panel { --p-h: 264px; }
+@media (max-width: 639px) { #problem .panel { --p-h: 138px; } }
+/* at 1024 to 1279 the four cards still sit two-up on a 768px screen */
+@media (min-width: 1024px) and (max-width: 1279px) { #problem .panel { --p-h: 176px; } }
+
+/* app-frame (sections-library.md): one window across the .wrap, the list
+   beside the open item */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* on a phone the open run alone, at a height that fills its screen */
+@media (max-width: 639px) { #platform .app.ui { flex: none; height: 810px; } }
+
+/* the marquee row under the app frame */
+.platform__words { margin-top: var(--s-6); }
+
+/* the tab panels under the tabs */
+.caps__panel { margin-top: var(--s-6); max-width: 46ch; }
+
+/* the hero's window: the request beside its response in one frame */
+.hero-win.ui { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
+.hero-win > .ui-panel { width: 100%; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+.hero-win > .ui-panel + .ui-panel { border-left: 1px solid var(--u-line); }
+@media (max-width: 639px) {
+  .hero-win.ui { grid-template-columns: minmax(0, 1fr); }
+  .hero-win > .ui-panel:first-child { display: none; }
+  .hero-win > .ui-panel + .ui-panel { border-left: 0; }
+  /* code in a fragment wraps on a phone, so no line runs past its window */
+  .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+/* the questions: two columns, each row one height */
+#faq .faq { row-gap: 0; }
+#faq .faq > .faq__item { padding: var(--s-4) 0; align-content: start; }
+#faq .faq p { max-width: none; }
+#faq .faq__lead { justify-items: start; }
+
+/* the five things owned, under the statement */
+.owned__list { list-style: none; padding: 0; margin: var(--s-8) 0 0; row-gap: var(--s-6); font-size: var(--t-lead); line-height: 1.5; }
+
+/* the fit lists: plain rows, the second list set off from the first */
+.fit__rows { list-style: none; padding: 0; margin: var(--s-3) 0 0; }
+.fit__not { margin-top: var(--s-6); }
+
+/* the path card's panel, as tall as the rows beside it */
+#stages .panel { --p-h: 500px; }
+/* on a phone these three sections take two screens: the words on the first,
+   the picture filling the second */
+@media (max-width: 639px) {
+  #stages .panel { --p-h: 660px; }
+  #how-it-works .frame--lit.frame--split { --ratio: 190%; }
+  #fit .frame--lit.frame--square { --ratio: 200%; }
+}
+
+/* a UI fragment on a lit frame: a white window in the page's ink (the kit
+   sets this for .panel only) */
+.frame--lit.frame--split { --ratio: 80%; }
+.frame--lit.frame--square { --ratio: 100%; }
+.frame--lit > .stage .ui { --fx-bg: #ffffff; --fx-surface: var(--p-surface); --fx-ink: var(--p-ink); --fx-muted: var(--p-muted); --fx-accent: var(--third); --fx-accent-ink: #ffffff; }
+
+/* the effect's pause button sits on a painted ground: a ring that shows on it */
+.hero__window .loop-pause:focus-visible { outline: 3px solid var(--p-ink); outline-offset: 2px; box-shadow: 0 0 0 7px #ffffff; }
+
+/* the client's logo: its bold wordmark, closed by the blue square */
+.nav__logo.wordmark { gap: 0; font-weight: 700; letter-spacing: -0.03em; }
+.wordmark__dot { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.06em; background: #4aa8e8; }
+
+/* the lit grounds behind the pictures, in aqua (the kit's sky is grey-blue) */
+html[data-ground="sky"] { --ground-bg: #bfe3ea; --ground-surface: #d6eef2; --ground-ink: #0e2a36; --ground-muted: #3c5661; --ground-accent: #0e7490; }
+
+/* the third colour: amber marks what is live inside a UI window */
+.ui { --fx-accent: var(--third); --fx-accent-ink: #ffffff; }
+.ground-inverse .ui { --fx-accent: var(--third-lit); --fx-accent-ink: #041c2c; }
+
+/* the hero's window is a dark editor on the water, so the first screen has
+   the page's full contrast: navy, aqua and amber together */
+.hero-win.ui, .hero-win .ui { --fx-bg: #041c2c; --fx-surface: #0a2a3c; --fx-ink: #f2fbfb; --fx-muted: #a9bac2; --fx-accent: var(--third-lit); --fx-accent-ink: #041c2c; }
+/* the frame itself draws nothing: its two panes are the window */
+.hero-win.ui { background: none; border: 0; filter: drop-shadow(0 18px 28px rgb(4 28 44 / 0.35)); box-shadow: none; }
+
+/* code colours. On white: keys in the ink, strings deep aqua, numbers amber.
+   On the dark windows the same roles, lit. */
+.ui-code .s { color: #0e7490; }
+.ui-code .n { color: #b45309; }
+.ui-code .v { color: #0e7490; font-weight: 600; }
+:is(.ground-inverse, .hero-win) .ui-code .k { color: #7ee3f2; }
+:is(.ground-inverse, .hero-win) .ui-code .s { color: #f2fbfb; }
+:is(.ground-inverse, .hero-win) .ui-code .n { color: var(--third-lit); }
+:is(.ground-inverse, .hero-win) .ui-code .v { color: var(--third-lit); }
+
+/* the feed on a phone: its panel is short, so it shows the first three events */
+@media (max-width: 639px) { #problem .ui-note:nth-child(n+4) { display: none; } }

@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // The taste-skill kit is vendored as plain files; it is not ours to lint.
+    "public/assets/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
